@@ -1,0 +1,646 @@
+@import "tailwindcss";
+
+/*
+ * IDENTIDAD VISUAL DE LA CARTA
+ * Colores tomados del logo de Chomy's: el amarillo del pollito, el verde de la
+ * hoja, la madera del letrero y un rojo brasa solo para el sello de precio.
+ */
+:root {
+  --maiz: #fff6dc;       /* fondo de la carta */
+  --papel: #fffdf6;      /* tarjetas */
+  --pollito: #ffc52e;    /* cabecera y porciones */
+  --tierra: #3a2614;     /* texto principal */
+  --tierra-suave: #6b5236;
+  --madera: #7a4a22;     /* letreros de categoría */
+  --madera-oscura: #5c3517;
+  --hoja: #2e7d32;       /* abierto, delivery */
+  --brasa: #c13a1b;      /* sello de promociones */
+  --linea: #e9d9b4;
+
+  --fuente-letrero: "Lilita One", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --fuente-texto: "Rubik Variable", "Segoe UI", system-ui, sans-serif;
+}
+
+@theme inline {
+  --font-sans: var(--fuente-texto);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--maiz);
+  color: var(--tierra);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--tierra);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  background: var(--pollito);
+  border-bottom: 4px solid var(--madera);
+}
+
+.cabecera-contenido {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cabecera-logo {
+  width: 7.5rem;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 0 rgb(92 53 23 / 0.35));
+}
+
+.cabecera-nombre {
+  font-family: var(--fuente-letrero);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: 0.005em;
+  color: var(--tierra);
+}
+
+.cabecera-eslogan {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--madera-oscura);
+  font-weight: 500;
+}
+
+.estado {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: var(--papel);
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.estado-punto {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--tierra-suave);
+}
+
+.estado[data-abierto="true"] .estado-punto {
+  background: var(--hoja);
+  box-shadow: 0 0 0 3px rgb(46 125 50 / 0.2);
+}
+
+.estado[data-abierto="false"] .estado-punto {
+  background: var(--brasa);
+}
+
+/* ---------- Barra de categorías ---------- */
+
+.nav-categorias {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--maiz);
+  border-bottom: 1px solid var(--linea);
+}
+
+.nav-categorias-lista {
+  max-width: 46rem;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.7rem 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-categorias-lista::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-chip {
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--tierra);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--tierra);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-chip[aria-current="true"] {
+  background: var(--tierra);
+  color: var(--pollito);
+}
+
+/* ---------- Secciones ---------- */
+
+.carta {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 3rem;
+}
+
+.seccion {
+  padding-top: 2.25rem;
+}
+
+.seccion-cabecera {
+  margin-bottom: 1.25rem;
+}
+
+/* Letrero de madera, como el del logo. */
+.tablon {
+  display: inline-block;
+  font-family: var(--fuente-letrero);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.1;
+  color: #fff8e6;
+  padding: 0.45rem 1.1rem 0.5rem;
+  border-radius: 0.6rem;
+  background:
+    repeating-linear-gradient(
+      172deg,
+      rgb(255 255 255 / 0.05) 0 2px,
+      transparent 2px 9px
+    ),
+    var(--madera);
+  box-shadow: 0 4px 0 var(--madera-oscura);
+  transform: rotate(-1.2deg);
+}
+
+.seccion-nota {
+  margin-top: 0.9rem;
+  color: var(--tierra-suave);
+  font-size: 0.95rem;
+}
+
+.seccion-aviso {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tierra-suave);
+}
+
+.item-nombre {
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.item-descripcion {
+  font-size: 0.9rem;
+  color: var(--tierra-suave);
+  line-height: 1.4;
+  margin-top: 0.15rem;
+}
+
+/* ---------- Precios ---------- */
+
+.precio {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--fuente-letrero);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.precio-moneda {
+  font-size: 0.6em;
+  margin-right: 0.18em;
+}
+
+.precio-decimales {
+  font-size: 0.6em;
+}
+
+.precio-grande {
+  font-size: 2rem;
+}
+
+.precio-pendiente {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--tierra-suave);
+  line-height: 1.2;
+  text-align: right;
+}
+
+.agotado {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--tierra);
+  color: var(--papel);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+[data-agotado] .precio,
+[data-agotado] .item-nombre,
+[data-agotado] .promo-nombre,
+[data-agotado] .porcion-nombre,
+[data-agotado] .icono-porcion {
+  opacity: 0.45;
+}
+
+[data-agotado] .precio {
+  text-decoration: line-through;
+}
+
+/* ---------- Promociones ---------- */
+
+.promos {
+  display: grid;
+  gap: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .promos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 1.15rem;
+  background: var(--papel);
+  border: 2px solid var(--tierra);
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0 var(--tierra);
+}
+
+.promo-nombre {
+  font-family: var(--fuente-letrero);
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 1.1;
+}
+
+.promo-incluye {
+  margin-top: 0.5rem;
+  display: grid;
+  gap: 0.2rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.promo-incluye li {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.promo-incluye li::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.42em;
+  border-radius: 50%;
+  background: var(--pollito);
+  border: 1.5px solid var(--madera);
+  flex-shrink: 0;
+}
+
+/* Sello rojo con el precio del combo. */
+.promo-sello {
+  flex-shrink: 0;
+  width: 6.25rem;
+  height: 6.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--brasa);
+  color: #fff8e6;
+  transform: rotate(6deg);
+  outline: 2px dashed rgb(255 248 230 / 0.55);
+  outline-offset: -7px;
+}
+
+/* En el sello, "S/" va arriba y el monto debajo, para que quepan 3 cifras. */
+.promo-sello .precio {
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.9rem;
+}
+
+.promo-sello .precio[data-cifras="3"] {
+  font-size: 1.6rem;
+}
+
+.promo-sello .precio-moneda {
+  margin: 0 0 0.1em;
+  font-size: 0.5em;
+}
+
+.promo-sello .precio-pendiente {
+  color: #fff8e6;
+  text-align: center;
+  padding: 0 0.75rem;
+}
+
+/* ---------- Porciones (pollos) ---------- */
+
+.porciones-grupo + .porciones-grupo {
+  margin-top: 1.25rem;
+}
+
+.porciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .porciones {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.porcion-celda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.35rem;
+  padding: 1rem 0.5rem 1.1rem;
+  background: var(--papel);
+  border-radius: 1rem;
+  border: 1px solid var(--linea);
+}
+
+.icono-porcion {
+  width: 3.75rem;
+  height: 3.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.icono-porcion .plato {
+  fill: #fff;
+  stroke: var(--linea);
+  stroke-width: 2;
+}
+
+.icono-porcion .plato-fondo {
+  fill: var(--maiz);
+  stroke: var(--madera);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.icono-porcion .porcion {
+  fill: var(--pollito);
+  stroke: var(--madera);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.porcion-nombre {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.porcion-celda .precio-pendiente {
+  text-align: center;
+}
+
+/* ---------- Lista (bebidas, extras) ---------- */
+
+.lista {
+  background: var(--papel);
+  border-radius: 1rem;
+  border: 1px solid var(--linea);
+  padding: 0 1.1rem;
+}
+
+.lista-item {
+  padding: 0.95rem 0;
+}
+
+.lista-item + .lista-item {
+  border-top: 1px dashed var(--linea);
+}
+
+.lista-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.lista-fila > .precio,
+.lista-fila > .precio-pendiente {
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  max-width: 7.5rem;
+}
+
+.variantes {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.variante {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.6rem;
+  background: var(--maiz);
+  font-size: 0.9rem;
+}
+
+.variante .precio {
+  font-size: 1.1rem;
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  background: var(--tierra);
+  color: #fdf1d6;
+}
+
+.pie-contenido {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1.5rem;
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .pie-contenido {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+}
+
+.pie-titulo {
+  font-family: var(--fuente-letrero);
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: var(--pollito);
+  margin-bottom: 0.6rem;
+}
+
+.pie-texto {
+  font-style: normal;
+  line-height: 1.5;
+  color: #f1e2c2;
+}
+
+.horario {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.horario-fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #f1e2c2;
+}
+
+.horario-fila dt {
+  font-weight: 600;
+  color: #fdf1d6;
+}
+
+.horario-fila[data-cerrado] dd {
+  color: var(--pollito);
+  font-weight: 600;
+}
+
+.pagos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.pagos li {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1.5px solid rgb(253 241 214 / 0.4);
+  font-size: 0.9rem;
+}
+
+.boton {
+  margin-top: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.boton-delivery {
+  background: var(--hoja);
+  color: #fff;
+  box-shadow: 0 3px 0 #1b5e20;
+}
+
+.boton-secundario {
+  border: 2px solid var(--pollito);
+  color: var(--pollito);
+}
+
+.pie :focus-visible {
+  outline-color: var(--pollito);
+}
+
+.pie-firma {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid rgb(253 241 214 / 0.15);
+  font-size: 0.85rem;
+  color: #d8c49e;
+}
+
+/* ---------- Celulares pequeños (320–379 px) ---------- */
+
+@media (max-width: 379px) {
+  .cabecera-contenido {
+    gap: 0.75rem;
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .cabecera-logo {
+    width: 5.75rem;
+  }
+
+  .carta {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .promo {
+    padding: 0.9rem 0.8rem 0.9rem 0.95rem;
+    gap: 0.6rem;
+  }
+
+  .promo-sello {
+    width: 5.25rem;
+    height: 5.25rem;
+  }
+
+  .promo-sello .precio {
+    font-size: 1.6rem;
+  }
+
+  .promo-sello .precio[data-cifras="3"] {
+    font-size: 1.35rem;
+  }
+}
