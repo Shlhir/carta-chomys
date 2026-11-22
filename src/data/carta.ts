@@ -104,9 +104,9 @@ export const carta: Categoria[] = [
         nombre: "Pollo a la brasa",
         variantes: [
           { nombre: "1/8 de pollo", precio: 12, porcion: 8 },
-          { nombre: "1/4 de pollo", precio: 16, porcion: 4 },
-          { nombre: "1/2 pollo", precio: 32, porcion: 2 },
-          { nombre: "Pollo entero", precio: 65, porcion: 1 },
+          { nombre: "1/4 de pollo", precio: 17, porcion: 4 },
+          { nombre: "1/2 pollo", precio: 33, porcion: 2 },
+          { nombre: "Pollo entero", precio: 64, porcion: 1 },
         ],
       },
     ],
@@ -121,8 +121,8 @@ export const carta: Categoria[] = [
         id: "mostro",
         nombre: "Mostro",
         variantes: [
-          { nombre: "1/8 mostrito", precio: 14, porcion: 8 },
-          { nombre: "1/4 mostro", precio: 19, porcion: 4 },
+          { nombre: "1/8 mostrito", precio: 15, porcion: 8 },
+          { nombre: "1/4 mostro", precio: 20, porcion: 4 },
         ],
       },
     ],
