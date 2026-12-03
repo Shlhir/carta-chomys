@@ -1,4 +1,5 @@
 import type { Categoria, Producto } from "@/data/carta";
+import { FotoPlato } from "./FotoPlato";
 import { IconoPorcion } from "./IconoPorcion";
 import { Precio } from "./Precio";
 
@@ -50,8 +51,17 @@ function Porciones({ productos }: { productos: Producto[] }) {
             {p.descripcion && <p className="item-descripcion">{p.descripcion}</p>}
             <ul className="porciones" aria-label={p.nombre}>
               {variantes.map((v) => (
-                <li key={v.nombre} className="porcion-celda" data-agotado={agotadoTodo || undefined}>
-                  {v.porcion && <IconoPorcion porcion={v.porcion} />}
+                <li
+                  key={v.nombre}
+                  className="porcion-celda"
+                  data-con-foto={v.imagen ? true : undefined}
+                  data-agotado={agotadoTodo || undefined}
+                >
+                  {v.imagen ? (
+                    <FotoPlato src={v.imagen} alt={`Foto referencial de ${v.nombre}`} />
+                  ) : (
+                    v.porcion && <IconoPorcion porcion={v.porcion} />
+                  )}
                   <span className="porcion-nombre">{v.nombre}</span>
                   <Precio valor={v.precio} tamano="grande" />
                   {agotadoTodo && <Agotado />}
@@ -114,6 +124,7 @@ export function SeccionCategoria({ categoria }: { categoria: Categoria }) {
           {categoria.nombre}
         </h2>
         {categoria.nota && <p className="seccion-nota">{categoria.nota}</p>}
+        {categoria.fotosReferenciales && <p className="seccion-referencial">Imágenes referenciales.</p>}
       </header>
       <Contenido productos={categoria.productos} />
       {categoria.aviso && <p className="seccion-aviso">{categoria.aviso}</p>}

@@ -437,6 +437,34 @@ body {
   stroke-linejoin: round;
 }
 
+/* Celda con foto: la foto ocupa todo el ancho arriba. */
+.porcion-celda[data-con-foto] {
+  padding: 0 0 1.1rem;
+  overflow: hidden;
+  gap: 0.35rem;
+}
+
+.foto-plato {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--linea);
+  margin-bottom: 0.55rem;
+}
+
+[data-agotado] .foto-plato {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.seccion-referencial {
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--tierra-suave);
+}
+
 .porcion-nombre {
   font-weight: 600;
   font-size: 0.95rem;
@@ -643,4 +671,8 @@ body {
   .promo-sello .precio[data-cifras="3"] {
     font-size: 1.35rem;
   }
+}
+
+.porcion-celda[data-con-foto] > :not(.foto-plato) {
+  margin-inline: 0.5rem;
 }

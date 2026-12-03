@@ -8,7 +8,12 @@
  * - disponible: false  → el plato se ve en gris con el aviso "Agotado hoy".
  * - visible: false     → el plato (o la categoría) no aparece en la carta.
  * - porcion (solo pollos): 8 = 1/8, 4 = 1/4, 2 = 1/2, 1 = pollo entero.
- *   Sirve para dibujar el iconito de la porción.
+ *   Sirve para dibujar el iconito de la porción cuando no hay foto.
+ * - imagen: enlace de la foto del plato. Puede ser de Unsplash o una foto
+ *   propia guardada en la carpeta `public/fotos` (por ejemplo "/fotos/cuarto.jpg").
+ *   Si la borras, vuelve a aparecer el iconito.
+ * - fotosReferenciales (en la categoría): muestra el aviso "Imágenes referenciales".
+ *   Cuando pongas fotos reales del local, cámbialo a `false`.
  *
  * Para agregar un plato: copia un bloque { ... } completo y cambia sus datos.
  * Para cambiar el orden: mueve el bloque más arriba o más abajo.
@@ -21,6 +26,8 @@ export type Variante = {
   precio: Precio;
   /** Solo para pollos: 8, 4, 2 o 1 (pollo entero). */
   porcion?: 1 | 2 | 4 | 8;
+  /** Foto del plato (enlace). */
+  imagen?: string;
 };
 
 export type Producto = {
@@ -50,6 +57,8 @@ export type Categoria = {
   estilo: "promos" | "porciones" | "lista";
   /** Aviso fijo bajo la categoría (por ejemplo, para cervezas). */
   aviso?: string;
+  /** Muestra "Imágenes referenciales" bajo el título. */
+  fotosReferenciales?: boolean;
   visible?: boolean;
   productos: Producto[];
 };
@@ -98,15 +107,37 @@ export const carta: Categoria[] = [
     nombre: "Pollos a la brasa",
     nota: "Con papas fritas, ensalada y cremas.",
     estilo: "porciones",
+    // Fotos de Unsplash (uso libre). Reemplázalas por fotos del local cuando las tengas.
+    fotosReferenciales: true,
     productos: [
       {
         id: "pollo-a-la-brasa",
         nombre: "Pollo a la brasa",
         variantes: [
-          { nombre: "1/8 de pollo", precio: 12, porcion: 8 },
-          { nombre: "1/4 de pollo", precio: 17, porcion: 4 },
-          { nombre: "1/2 pollo", precio: 33, porcion: 2 },
-          { nombre: "Pollo entero", precio: 64, porcion: 1 },
+          {
+            nombre: "1/8 de pollo",
+            precio: 12,
+            porcion: 8,
+            imagen: "https://images.unsplash.com/photo-1580217593608-61931cefc821",
+          },
+          {
+            nombre: "1/4 de pollo",
+            precio: 17,
+            porcion: 4,
+            imagen: "https://images.unsplash.com/photo-1684262388062-b9c20672a0e0",
+          },
+          {
+            nombre: "1/2 pollo",
+            precio: 33,
+            porcion: 2,
+            imagen: "https://images.unsplash.com/photo-1630564510761-a560db92a09b",
+          },
+          {
+            nombre: "Pollo entero",
+            precio: 64,
+            porcion: 1,
+            imagen: "https://images.unsplash.com/photo-1762154194962-cccc677be031",
+          },
         ],
       },
     ],
@@ -116,13 +147,24 @@ export const carta: Categoria[] = [
     nombre: "Mostros",
     nota: "Con papas fritas, ensalada y cremas.",
     estilo: "porciones",
+    fotosReferenciales: true,
     productos: [
       {
         id: "mostro",
         nombre: "Mostro",
         variantes: [
-          { nombre: "1/8 mostrito", precio: 15, porcion: 8 },
-          { nombre: "1/4 mostro", precio: 20, porcion: 4 },
+          {
+            nombre: "1/8 mostrito",
+            precio: 15,
+            porcion: 8,
+            imagen: "https://images.unsplash.com/photo-1772729440931-e8efd3adc748",
+          },
+          {
+            nombre: "1/4 mostro",
+            precio: 20,
+            porcion: 4,
+            imagen: "https://images.unsplash.com/photo-1772693471187-6e7d364f99ee",
+          },
         ],
       },
     ],
